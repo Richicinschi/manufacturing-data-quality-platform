@@ -51,6 +51,6 @@ This repository demonstrates an end-to-end data-quality and analytics pipeline:
 The project focuses on data engineering, quality, and reproducible analytics. Machine-learning model training has been added as a case-study layer; see [`docs/secom_modeling_findings.md`](secom_modeling_findings.md) for walk-forward CV results, benchmark metrics, and the selected signal shortlist. The project explicitly does **not** include:
 
 - Synthetic factory context or domain-specific sensor naming (the original features are anonymous)
-- Deep learning, XGBoost, or SHAP explainability
+- Deep learning or SHAP explainability (XGBoost and LightGBM are optional extras, off by default)
 - Real-time inference or production deployment
 - Causal inference beyond observational effect sizes; correlations are not proof of causation

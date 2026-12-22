@@ -1,0 +1,26 @@
+# Secrets and local settings
+.env
+.env.*
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.egg-info/
+build/
+.pytest_cache/
+
+# Written by the pipeline
+artifacts/
+*.db
+website/src/data/generated/
+
+# Website
+node_modules/
+website/dist/
+*.tsbuildinfo
+
+# Editors and systems
+.vscode/
+.idea/
+.DS_Store

@@ -180,7 +180,7 @@ export default function ModelingPage() {
                 <h3 className="text-white font-medium">Chronological Split</h3>
               </div>
               <p className="text-white/60 text-sm">
-                Development set = oldest 85%. Final holdout = newest 15%. This preserves temporal order and avoids leakage.
+                Development set = oldest 85% of the test days. Final holdout = newest 15%. This preserves temporal order and avoids leakage.
               </p>
             </div>
             <div className="bg-comment/5 rounded-lg p-5 border border-comment/30">
@@ -776,7 +776,7 @@ export default function ModelingPage() {
             <div className="flex items-start gap-3">
               <div className="text-orange font-bold">(!) Reference Only</div>
               <div className="text-white/70 text-sm">
-                Public notebooks often report 70-88% recall using random train/test splits and aggressive resampling.
+                Public notebooks often report much higher recall, using random train/test splits or aggressive resampling.
                 The comparison below uses the same random 70/30 split protocol, but it is <strong>not</strong> the production benchmark.
                 The primary benchmark uses chronological walk-forward CV to avoid leakage.
               </div>
