@@ -253,7 +253,7 @@ export default function TechnicalPage() {
                 <h3 className="text-white font-medium">Pytest Suite</h3>
               </div>
               <p className="text-white/60 text-sm">
-                72 pytest tests covering raw/staging transforms, feature catalog logic, mart reconciliation, modeling feature selection, CV behavior, thresholding, anomaly scoring, artifact safety, and export compatibility.
+                75 pytest tests covering raw/staging transforms, feature catalog logic, mart reconciliation, modeling feature selection, CV behavior, thresholding, anomaly scoring, artifact safety, and export compatibility.
               </p>
             </div>
             <div className="p-6 bg-comment/5 rounded-lg border border-comment/30">

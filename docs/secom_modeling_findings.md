@@ -21,11 +21,13 @@ The modeling phase transforms the project from a data-quality analytics platform
 
 ## Results in Context
 
-The final benchmark results are modest: test PR-AUC **0.1354**, ROC-AUC **0.6067**, precision **0.5000**, recall **0.0667**, F1 **0.1176** (1 true positive, 14 false negatives, 1 false positive, 248 true negatives). These numbers are not a bug — they reflect the genuine difficulty of the SECOM problem under severe class imbalance with raw, unengineered sensor signals. The value of this phase is **not** a production-ready defect detector; it is a **reproducible, leakage-safe benchmark** that compares model families, prioritizes signals, and demonstrates how to structure a modeling pipeline from warehouse marts to deployable artifacts.
+The final benchmark results of the April 2026 run are modest: test PR-AUC **0.1354**, ROC-AUC **0.6067**, precision **0.5000**, recall **0.0667**, F1 **0.1176** (1 true positive, 14 false negatives, 1 false positive, 248 true negatives). These numbers are not a bug — they reflect the genuine difficulty of the SECOM problem under severe class imbalance with raw, unengineered sensor signals. The value of this phase is **not** a production-ready defect detector; it is a **reproducible, leakage-safe benchmark** that compares model families, prioritizes signals, and demonstrates how to structure a modeling pipeline from warehouse marts to deployable artifacts.
+
+A second full run in December 2026, with newer package versions and SQLite, picked `random_forest` + `keep_plus_review` instead. It found **2 of the 15 failures** with 16 false alarms (PR-AUC `0.0768`, ROC-AUC `0.5301`). With only 15 failures in the test set, small things move the result. 65 rows share their timestamp with another row, and their order is not fixed. In four series of seven fits (two databases, two sets of package versions), only the order of those rows changed within a series: the PR-AUC of `random_forest` + `keep_only` ranged from 0.07 to 0.14. With the newer packages it never passed 0.11. Guessing would score about 0.06. Read the figures as a range, not as exact values.
 
 ## Why walk-forward CV?
 
-SECOM has a natural time ordering (`test_timestamp`). A random train/test split would leak future information into the training set and overstate performance. We use **expanding-window walk-forward CV** on the development set (oldest 85%):
+SECOM has a natural time ordering (`test_timestamp`). A random train/test split would leak future information into the training set and overstate performance. We use **expanding-window walk-forward CV** on the development set (oldest 85% of the test days):
 
 - Fold 1 trains on the earliest data, tests on the next slice.
 - Each subsequent fold expands the training window forward in time.
@@ -207,7 +209,7 @@ This project includes a separate `random_split_reference` benchmark (`scripts/ru
 ## Anomaly Detection Findings
 
 - Anomaly detectors are a semiconductor-appropriate idea: failures are rare, so learning the pass distribution and scoring deviations is intuitive.
-- Under the strict chronological evaluation, anomaly detectors do not dramatically outperform the best supervised classifier (`random_forest` + `keep_only`).
+- Under the strict chronological evaluation, anomaly detectors do not outperform the best supervised classifier (December 2026 run: best mean CV PR-AUC 0.12 against 0.18).
 - `isolation_forest_pass_only` is the most stable anomaly baseline; `local_outlier_factor_pass_only` and `elliptic_envelope_pass_only` are slower on 590 features and produce more variable fold scores.
 - The unified risk-score framework successfully makes anomaly scores comparable to classifier probabilities for ranking and metric computation.
 
