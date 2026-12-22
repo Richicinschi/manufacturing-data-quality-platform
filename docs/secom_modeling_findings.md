@@ -49,7 +49,7 @@ All models are evaluated across twelve feature sets:
 11. `top_50_auc_gap` — top 50 by absolute univariate ROC-AUC distance from 0.5
 12. `missingness_indicators_keep` — `keep_only` plus `_missing` indicator columns for any training-fold NaNs
 
-The fold-time computation of all dynamic selectors prevents leakage: the ranking is derived only from data seen during training.
+The fold-time computation of all dynamic selectors prevents leakage: the ranking is derived only from data seen during training. The `keep` and `review_high_missing` labels are the exception: the feature catalog counts missing and constant values over all 1,567 rows, holdout included. It never looks at pass or fail.
 
 ## Model selection rationale
 
@@ -96,8 +96,8 @@ This lets a process engineer choose their own tradeoff if F1-maximization is not
 
 ## Final evaluation protocol
 
-- **Development**: oldest 85% of chronologically sorted data
-- **Final holdout**: newest 15%
+- **Development**: oldest 85% of the test days (whole days, so not exactly 85% of the rows)
+- **Final holdout**: newest 15% of the test days: 264 rows, 15 of them failures
 - Best model/feature set is selected by **mean CV PR-AUC on the development set**, restricted to `final_eligible=true` models only.
 - The best model is retrained on the full development set and evaluated **exactly once** on the holdout.
 
@@ -145,7 +145,7 @@ Phase 3 extends the benchmark with anomaly-detection baselines and business-orie
 
 ### Default benchmark scale
 
-- **8 enabled models** (excluding baselines/contrast models and disabled anomaly detectors)
+- **8 enabled models** (four classifiers, two anomaly detectors, and the baseline and contrast models `dummy_stratified` and `knn_scaled`; without the optional boosters and the disabled anomaly detectors)
 - **12 feature sets** evaluated per model
 - **96 model-feature configs** in the default benchmark
 - **384 walk-forward CV rows** (96 configs × 4 folds)
@@ -194,9 +194,9 @@ Out-of-fold predictions are now stored as `oof_risk_{model}_{feature_set}` rathe
 - No hyperparameter tuning for anomaly detectors.
 - No calibrated-probability claims for anomaly scores.
 
-## FMST Public Notebook Comparison
+## Public Notebook Comparison
 
-Many public notebooks (including the popular FMST notebook) report 70–88% recall on SECOM. Those results are **not directly comparable** to this project for three reasons:
+Public notebooks on SECOM often report much higher recall. Results are **not directly comparable** to this project when a notebook does any of the following:
 
 1. **Random train/test split** leaks future information into training, inflating performance.
 2. **Aggressive resampling / undersampling** artificially rebalances the dataset, which is not representative of real manufacturing yields.
